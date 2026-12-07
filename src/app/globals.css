@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f7f4;
-  --foreground: #14201a;
+  --background: #fafaf9;
+  --foreground: #111312;
   --card: #ffffff;
-  --line: #dfe8e2;
-  --muted: #5b6b62;
+  --line: #e7e8e6;
+  --muted: #71767a;
   --accent: #059669;
   --accent-soft: #e3f5ec;
+  --glow: rgba(16, 185, 129, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0d1310;
-    --foreground: #e8efe9;
-    --card: #161f1a;
-    --line: #26332c;
-    --muted: #93a39a;
+    --background: #0b0c0c;
+    --foreground: #ededec;
+    --card: #141615;
+    --line: #232625;
+    --muted: #8b918e;
     --accent: #34d399;
-    --accent-soft: #173126;
+    --accent-soft: #15291f;
+    --glow: rgba(52, 211, 153, 0.12);
   }
 }
 
@@ -37,4 +39,34 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* 상단에 은은하게 퍼지는 빛. 페이지 장식용. */
+.page-glow {
+  background:
+    radial-gradient(60% 40% at 50% 0%, var(--glow), transparent 70%),
+    var(--background);
+}
+
+/* 첫 화면 진입 시 아래에서 살짝 떠오르는 효과. --i 로 순서를 준다. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
 }
